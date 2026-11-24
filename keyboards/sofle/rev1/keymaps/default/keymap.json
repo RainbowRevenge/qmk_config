@@ -200,7 +200,7 @@
                         "KC_NO",
                         "KC_NO",
                         "KC_NO",
-                        "KC_WAKE",
+                        "KC_NO",
                         "KC_NO",
                         "KC_NO",
                         "KC_NO",
@@ -256,5 +256,5 @@
                         "KC_TRNS"
                 ]
         ],
-        "author": ""
+        "author": "Mo"
 }
