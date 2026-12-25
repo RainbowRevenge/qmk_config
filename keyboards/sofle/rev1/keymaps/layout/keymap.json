@@ -4,7 +4,7 @@
         "version": 1,
         "converter": "helios",
         "keyboard": "sofle/rev1",
-        "keymap": "default",
+        "keymap": "layout",
         "layout": "LAYOUT",
         "layers": [
                 [
