@@ -3,7 +3,7 @@
     "build_targets": [
         [
             "sofle/rev1",
-            "default",
+            "layout",
             {
                 "CONVERT_TO": "helios"
             }
