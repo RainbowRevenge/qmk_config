@@ -34,6 +34,9 @@ void render_status(void) {
         case 2:
             oled_write_P(PSTR("Raise"), false);
             break;
+        case 3:
+            oled_write_P(PSTR(" ADJ "), false);
+            break;
     }
     oled_set_cursor(0, 1);
     led_t leds = host_keyboard_led_state();
