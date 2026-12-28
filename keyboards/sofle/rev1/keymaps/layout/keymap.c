@@ -5,7 +5,7 @@
 
 //     oled_write_P(qmk_logo, false);
 // }
-led_t led_usb_state = host_keyboard_led_state();
+led_t led_usb_state;
 
 #    ifndef LOGO
 #        define LOGO LOGO_ARASAKA
@@ -479,9 +479,9 @@ void render_status(void) {
     oled_set_cursor(0, 1);
     led_usb_state = host_keyboard_led_state();
 
-    // oled_write("N", leds.num_lock);
-    oled_write_ln_P(PSTR(" CAP "), leds.caps_lock);
-    // oled_write(" S", leds.scroll_lock);
+    // oled_write("N", led_usb_state.num_lock);
+    oled_write_ln_P(PSTR(" CAP "), led_usb_state.caps_lock);
+    // oled_write(" S", led_usb_state.scroll_lock);
 }
 
 bool oled_task_user(void) {
