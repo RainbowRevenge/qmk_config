@@ -8,4 +8,4 @@
 // LOGOS
 #define LOGO_ARASAKA 0
 #define LOGO_BMO 1
-#define LOGO LOGO_ARASAKA
+#define LOGO LOGO_BMO
