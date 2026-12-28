@@ -5,6 +5,7 @@
 
 //     oled_write_P(qmk_logo, false);
 // }
+led_t led_usb_state = host_keyboard_led_state();
 
 #    ifndef LOGO
 #        define LOGO LOGO_ARASAKA
@@ -263,8 +264,7 @@ uint32_t anim_sleep = 0;
 uint8_t current_frame = 0;
 
 /* status variables */
-int   current_wpm = 0;
-led_t led_usb_state;
+int current_wpm = 0;
 
 bool isSneaking = false;
 bool isJumping  = false;
@@ -403,10 +403,10 @@ static void render_bmo(int bmo_X, int bmo_Y) {
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
             /* KEYBOARD PET STATUS START */
-        // case KC_LCTL:
-        // case KC_RCTL:
-        // case KC_LGUI:
-        case LGUI_T(KC_BSPC):
+        case KC_LCTL:
+        case KC_RCTL:
+        case KC_LGUI:
+            // case LGUI_T(KC_BSPC):
             if (record->event.pressed) {
                 isSneaking = true;
             } else {
@@ -477,7 +477,7 @@ void render_status(void) {
             break;
     }
     oled_set_cursor(0, 1);
-    led_t leds = host_keyboard_led_state();
+    led_usb_state = host_keyboard_led_state();
 
     // oled_write("N", leds.num_lock);
     oled_write_ln_P(PSTR(" CAP "), leds.caps_lock);
