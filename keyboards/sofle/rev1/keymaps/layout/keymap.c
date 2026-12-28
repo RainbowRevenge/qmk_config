@@ -11,9 +11,9 @@ led_t led_usb_state;
 #        define LOGO LOGO_ARASAKA
 #    else
 #        if LOGO == LOGO_ARASAKA
-#            include "arasaka.inc"
+#            include "arasaka.c.inc"
 #        elif LOGO == LOGO_BMO
-#            include "bmo.inc"
+#            include "bmo.c.inc"
 
 #        else
 // nothing
