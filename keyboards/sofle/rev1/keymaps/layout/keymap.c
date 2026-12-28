@@ -267,6 +267,7 @@ uint8_t current_frame = 0;
 int current_wpm = 0;
 
 bool isSneaking = false;
+bool isBarking  = false;
 bool isJumping  = false;
 bool showedJump = true;
 
@@ -361,7 +362,7 @@ static void render_bmo(int bmo_X, int bmo_Y) {
         led_usb_state = host_keyboard_led_state();
 
         /* current status */
-        if (led_usb_state.caps_lock) {
+        if (led_usb_state.caps_lock || isBarking) {
             oled_write_raw_P(bark[abs(1 - current_frame)], ANIM_SIZE);
 
         } else if (isSneaking) {
@@ -382,6 +383,14 @@ static void render_bmo(int bmo_X, int bmo_Y) {
     if (timer_elapsed32(anim_timer) > ANIM_FRAME_DURATION) {
         anim_timer = timer_read32();
         animate_bmo();
+    }
+
+    /* this fixes the screen on and off bug */
+    if (current_wpm > 0) {
+        oled_on();
+        anim_sleep = timer_read32();
+    } else if (timer_elapsed32(anim_sleep) > OLED_TIMEOUT) {
+        oled_off();
     }
 }
 
@@ -423,7 +432,14 @@ bool process_record_kb(uint16_t keycode, keyrecord_t *record) {
                 isJumping = false;
             }
             break;
-
+        case KC_LSFT:
+        case KC_RSFT:
+            if (record->event.pressed) {
+                isBarking = true;
+            } else {
+                isBarking = false;
+            }
+            break
             /* KEYBOARD PET STATUS END */
     }
     return true;
