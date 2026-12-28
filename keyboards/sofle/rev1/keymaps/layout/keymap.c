@@ -358,12 +358,21 @@ static void render_bmo(int bmo_X, int bmo_Y) {
 
         /* switch frame */
         current_frame = (current_frame + 1) % 2;
+        led_usb_state = host_keyboard_led_state();
 
         /* current status */
         if (led_usb_state.caps_lock) {
+            oled_set_cursor(0, 1);
+            oled_write("     ", true);
+            oled_set_cursor(bmo_X, bmo_Y);
+
+            oled_set_cursor(0, 1);
             oled_write_raw_P(bark[abs(1 - current_frame)], ANIM_SIZE);
 
         } else if (isSneaking) {
+            oled_set_cursor(0, 2);
+            oled_write("     ", true);
+            oled_set_cursor(bmo_X, bmo_Y);
             oled_write_raw_P(sneak[abs(1 - current_frame)], ANIM_SIZE);
 
         } else if (current_wpm <= MIN_WALK_SPEED) {
@@ -433,7 +442,7 @@ static void render_logo(void) {
 }
 
 static void render_status_logo(void) {
-    oled_set_cursor(0, 13);
+    oled_set_cursor(0, 10);
     render_bmo_logo();
 }
 
