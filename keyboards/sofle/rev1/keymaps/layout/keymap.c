@@ -346,7 +346,6 @@ static void render_bmo(int bmo_X, int bmo_Y) {
             oled_write("     ", false);
 
             oled_set_cursor(bmo_X, bmo_Y - 1);
-            oled_set_cursor(0, 1);
 
             showedJump = true;
         } else {
@@ -363,19 +362,9 @@ static void render_bmo(int bmo_X, int bmo_Y) {
 
         /* current status */
         if (led_usb_state.caps_lock) {
-            // oled_set_cursor(0, 1);
-            // oled_write("     ", true);
-            // oled_set_cursor(bmo_X, bmo_Y);
-
-            // oled_set_cursor(0, 2);
             oled_write_raw_P(bark[abs(1 - current_frame)], ANIM_SIZE);
 
         } else if (isSneaking) {
-            oled_set_cursor(0, 2);
-            oled_write("     ", true);
-            oled_set_cursor(bmo_X, bmo_Y);
-            oled_set_cursor(0, 1);
-
             oled_write_raw_P(sneak[abs(1 - current_frame)], ANIM_SIZE);
 
         } else if (current_wpm <= MIN_WALK_SPEED) {
