@@ -240,7 +240,7 @@ static void render_logo(void) {
     arasaka_draw();
 }
 
-#            elsif LOGO == LOGO_BMO
+#        elif LOGO == LOGO_BMO
 // Modified from https://github.com/oh-heyhihello/qmk_firmware/blob/master/keyboards/sofle/keymaps/BMOLED/keymap.c
 
 /* settings */
