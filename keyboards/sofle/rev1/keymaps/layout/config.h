@@ -4,4 +4,8 @@
 #define SPLIT_WPM_ENABLE
 #define SPLIT_OLED_ENABLE
 #define OLED_BRIGHTNESS 128
-#define LOGO "ARASAKA" // "ARASAKA" "BMO" ""
+
+// LOGOS
+#define LOGO_ARASAKA
+#define LOGO_BMO
+#define LOGO LOGO_ARASAKA
