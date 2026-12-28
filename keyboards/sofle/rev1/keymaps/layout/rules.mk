@@ -1,3 +1,4 @@
 ENCODER_ENABLE = no
 OLED_ENABLE = yes
 CONVERT_TO = helios
+WPM_ENABLE = yes

@@ -240,8 +240,12 @@ static void render_logo(void) {
     arasaka_draw();
 }
 
+static void render_status_logo(void) {}
+
 #        elif LOGO == LOGO_BMO
 // Modified from https://github.com/oh-heyhihello/qmk_firmware/blob/master/keyboards/sofle/keymaps/BMOLED/keymap.c
+
+// #            include QMK_KEYBOARD_H
 
 /* settings */
 #            define MIN_WALK_SPEED 10
@@ -424,8 +428,13 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 }
 
 static void render_logo(void) {
-    current_wpm = get_current_wpm();
+    current_wpm = get_current_wpm(); // requires WPM_ENABLE = yes in rules.mk
     render_bmo(0, 13);
+}
+
+static void render_status_logo(void) {
+    oled_set_cursor(0, 13);
+    render_bmo_logo();
 }
 
 #        else
@@ -478,6 +487,7 @@ void render_status(void) {
 bool oled_task_user(void) {
     if (is_keyboard_left()) {
         render_status();
+        render_status_logo();
 
     } else {
         render_logo();
