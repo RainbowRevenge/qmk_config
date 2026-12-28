@@ -6,6 +6,6 @@
 #define OLED_BRIGHTNESS 128
 
 // LOGOS
-#define LOGO_ARASAKA "ARASAKA"
-#define LOGO_BMO "BMO"
+#define LOGO_ARASAKA 0
+#define LOGO_BMO 1
 #define LOGO LOGO_ARASAKA
