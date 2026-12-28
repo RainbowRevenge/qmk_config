@@ -412,7 +412,8 @@ static void render_bmo(int bmo_X, int bmo_Y) {
 //     return false;
 // }
 
-bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+// bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+bool process_record_kb(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
             /* KEYBOARD PET STATUS START */
         case KC_LCTL:
@@ -440,13 +441,13 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 }
 
 static void render_logo(void) {
-    current_wpm = get_current_wpm(); // requires WPM_ENABLE = yes in rules.mk
-    render_bmo(0, 13);
+    oled_set_cursor(0, 0);
+    render_bmo_logo();
 }
 
 static void render_status_logo(void) {
-    oled_set_cursor(0, 4);
-    render_bmo_logo();
+    current_wpm = get_current_wpm(); // requires WPM_ENABLE = yes in rules.mk
+    render_bmo(0, 13);
 }
 
 #        else
@@ -490,7 +491,6 @@ void render_status(void) {
     }
     oled_set_cursor(0, 1);
     led_usb_state = host_keyboard_led_state();
-
     // oled_write("N", led_usb_state.num_lock);
     oled_write_ln_P(PSTR(" CAP "), led_usb_state.caps_lock);
     // oled_write(" S", led_usb_state.scroll_lock);
