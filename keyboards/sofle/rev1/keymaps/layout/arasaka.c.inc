@@ -1,12 +1,12 @@
 // From https://gist.github.com/aleksbrgt/48a8eb932dc1b6aa8f4b36ecd7c380d0
 
-#            include <stdio.h>
+#include <stdio.h>
 
-#            define frame_size 512
-#            define logo_glitch_count 5
-#            define logo_glitch_dirty_count 2
-#            define text_glitch_count 7
-#            define text_glitch_dirty_count 3
+#define frame_size 512
+#define logo_glitch_count 5
+#define logo_glitch_dirty_count 2
+#define text_glitch_count 7
+#define text_glitch_dirty_count 3
 
 oled_rotation_t oled_init_user(oled_rotation_t rotation) {
     return OLED_ROTATION_270;
