@@ -7,9 +7,9 @@
 // }
 
 #    ifndef LOGO
-#        define LOGO ARASAKA
+#        define LOGO LOGO_ARASAKA
 #    else
-#        if LOGO == ARASAKA
+#        if LOGO == LOGO_ARASAKA
 // From https://gist.github.com/aleksbrgt/48a8eb932dc1b6aa8f4b36ecd7c380d0
 
 #            include <stdio.h>
@@ -240,7 +240,7 @@ static void render_logo(void) {
     arasaka_draw();
 }
 
-#            elsif LOGO == BMO
+#            elsif LOGO == LOGO_BMO
 // Modified from https://github.com/oh-heyhihello/qmk_firmware/blob/master/keyboards/sofle/keymaps/BMOLED/keymap.c
 
 /* settings */
