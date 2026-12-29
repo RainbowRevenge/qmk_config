@@ -134,7 +134,7 @@ static void render_bmo(int bmo_X, int bmo_Y) {
     }
 
     /* animation timer */
-    if (timer_elapsed32(anim_timer) > ANIM_FRAME_DURATION) {
+    if (timer_elapsed32(anim_timer) > ANIM_FRAME_DURATION && timer_elapsed32(anim_sleep) <=  OLED_TIMEOUT) {
         anim_timer = timer_read32();
         animate_bmo();
     }
