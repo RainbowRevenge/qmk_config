@@ -52,7 +52,7 @@ static const char PROGMEM sit[2][ANIM_SIZE] = {/* 'sitting_1', 32x22px */
                                                }};
 
 /* Sleep */
-static const char PROGMEM sleep[1][ANIM_SIZE] = {{        0,  0,  0,  0,  0,  0,192, 64,192, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64,192,  0,200,168,152,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,255,224,255, 48, 49,177, 49, 52,116,113,113, 49, 48,255,192,  0,  0,  0,  0, 50, 42, 38,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0, 31, 19, 31, 16, 17, 19, 17, 16, 16, 21, 16, 18, 16, 31, 19, 16, 16, 16,  0,  0,  0,  0,  0,  0,  0,  0}};
+static const char PROGMEM sleep[1][ANIM_SIZE] = {{0, 0, 0, 0, 0, 0, 192, 64, 192, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 192, 0, 200, 168, 152, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 224, 255, 48, 49, 177, 49, 52, 116, 113, 113, 49, 48, 255, 192, 0, 0, 0, 0, 50, 42, 38, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 31, 19, 31, 16, 17, 19, 17, 16, 16, 21, 16, 18, 16, 31, 19, 16, 16, 16, 0, 0, 0, 0, 0, 0, 0, 0}};
 
 /* Walk */
 static const char PROGMEM walk[2][ANIM_SIZE] = {/* 'standing_waving_1', 32x22px */
@@ -137,20 +137,20 @@ static void render_bmo(int bmo_X, int bmo_Y) {
     }
 
     /* animation timer */
-    if (timer_elapsed32(anim_timer) > ANIM_FRAME_DURATION && timer_elapsed32(anim_sleep) <=  OLED_TIMEOUT) {
+    if (timer_elapsed32(anim_timer) > ANIM_FRAME_DURATION && timer_elapsed32(anim_sleep) <= (OLED_TIMEOUT / 4)) {
         anim_timer = timer_read32();
         animate_bmo();
     }
 
     /* this fixes the screen on and off bug */
     if (current_wpm > 0) {
-        //oled_on();
+        // oled_on();
         anim_sleep = timer_read32();
-    } else if (timer_elapsed32(anim_sleep) > OLED_TIMEOUT) {
+    } else if (timer_elapsed32(anim_sleep) > (OLED_TIMEOUT / 4)) {
         oled_set_cursor(bmo_X, bmo_Y - 1);
         oled_write("     ", false);
         oled_write_raw_P(sleep[abs(0)], ANIM_SIZE);
-        //oled_off();
+        // oled_off();
     }
 }
 
